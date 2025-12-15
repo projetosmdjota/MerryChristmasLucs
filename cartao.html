@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartão de Natal — Lucas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="snow" aria-hidden="true"></div>
+
+    <main class="card">
+      <h1>Pra você, Lucas! 🎄</h1>
+      <p class="subtitle">Abra e veja a mensagem 👇</p>
+
+      <div class="reveal">
+        <button class="gift" id="btnGift" type="button">Abrir presente 🎁</button>
+      </div>
+
+      <div class="message hidden" id="msg">
+        <p style="margin:0 0 10px">
+          <strong>Feliz Natal!</strong> ✨<br>
+          Que 2026 te traga projetos incríveis e muitos motivos pra comemorar!
+        </p>
+        <p style="margin:0">
+          Lucas, o cara que na primeira semana mais me ajudou (contra a propria vontade),
+          sempre foi um grande amigo, e me aconselhou em vários momentos importantes, desejo a ti
+          um ótimo ano novo e um feliz natal, parabens novo enfermeiro e inimigo da diversão ;-) kkkkkkkkkk
+        </p>
+      </div>
+
+      <div class="btnrow">
+        <a class="btn secondary" href="index.html">Voltar ↩</a>
+        <a class="btn primary" href="cartao.html#top" id="spark">Mais neve ❄️</a>
+      </div>
+
+      <hr class="sep" />
+      <div class="footer">Boas festas! 🎅</div>
+    </main>
+  </div>
+
+  <script src="snow.js"></script>
+  <script>
+    const btn = document.getElementById('btnGift');
+    const msg = document.getElementById('msg');
+
+    btn.addEventListener('click', () => {
+      msg.classList.toggle('hidden');
+      btn.textContent = msg.classList.contains('hidden') ? 'Abrir presente 🎁' : 'Fechar presente 🎁';
+    });
+
+    // Pequeno efeito ao clicar em "Mais neve": recria os flocos
+    document.getElementById('spark').addEventListener('click', (e) => {
+      const holder = document.querySelector('.snow');
+      holder.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
